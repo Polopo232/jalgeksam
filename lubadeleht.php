@@ -1,16 +1,21 @@
 <?php
 require_once("config.php");
 global $yhendus;
+
+if(!empty($_REQUEST["kustuta_id"])){
+    $kask=$yhendus->prepare("DELETE FROM jalgrattaeksam WHERE id=?");
+    $kask->bind_param("i", $_REQUEST["kustuta_id"]);
+    $kask->execute();
+}
+
 if(!empty($_REQUEST["vormistamine_id"])){
-    $kask=$yhendus->prepare(
-        "UPDATE jalgrattaeksam SET luba=1 WHERE id=?");
+    $kask=$yhendus->prepare("UPDATE jalgrattaeksam SET luba=1 WHERE id=?");
     $kask->bind_param("i", $_REQUEST["vormistamine_id"]);
     $kask->execute();
 }
-$kask=$yhendus->prepare(
-    "SELECT id, eesnimi, perekonnanimi, teooriatulemus,  
- slaalom, ringtee, t2nav, luba FROM jalgrattaeksam;");
-$kask->bind_result($id, $eesnimi, $perekonnanimi, $teooriatulemus,   $slaalom, $ringtee, $t2nav, $luba);
+
+$kask=$yhendus->prepare("SELECT id, eesnimi, perekonnanimi, teooriatulemus, slaalom, ringtee, t2nav, luba FROM jalgrattaeksam");
+$kask->bind_result($id, $eesnimi, $perekonnanimi, $teooriatulemus, $slaalom, $ringtee, $t2nav, $luba);
 $kask->execute();
 
 function asenda($nr){
@@ -20,12 +25,14 @@ function asenda($nr){
     return "Tundmatu number";
 }
 ?>
+
 <!doctype html>
 <html>
 <head>
     <title>Lõpetamine</title>
 </head>
 <body>
+<?php include('nav.php'); ?>
 <h1>Lõpetamine</h1>
 <table>
     <tr>
