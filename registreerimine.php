@@ -22,7 +22,10 @@ if(isSet($_REQUEST["sisestusnupp"])){
 ?>
 <!doctype html>
 <html>
-<head><title>Kasutaja registreerimine</title></head>
+<head>
+    <title>Kasutaja registreerimine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
 <?php include('nav.php'); ?>
 <h1>Registreerimine</h1>
