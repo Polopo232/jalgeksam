@@ -23,7 +23,7 @@ $kask->execute();
         echo "<tr><td>$eesnimi</td><td>$perekonnanimi</td><td>
             <form action='?'>
                 <input type='hidden' name='id' value='$id' />
-                <input type='number' name='teooriatulemus' min='0' max='15' />
+                <input type='number' name='teooriatulemus' min='0' max='100' />
                 <input type='submit' value='Sisesta tulemus' />
             </form></td></tr>";
     }
