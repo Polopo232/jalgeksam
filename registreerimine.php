@@ -1,23 +1,14 @@
 <?php
-require_once("config.php");
+require_once("funktioon.php");
 global $yhendus;
 if(isSet($_REQUEST["sisestusnupp"])){
     $eesnimi = $_REQUEST["eesnimi"];
     $perekonnanimi = $_REQUEST["perekonnanimi"];
 
-    if(empty($eesnimi) || empty($perekonnanimi) || is_numeric($eesnimi)|| is_numeric($perekonnanimi)){
-        $error = "Viga";
-    }
-    else {
-        $kask=$yhendus->prepare("INSERT INTO jalgrattaeksam(eesnimi, perekonnanimi) VALUES (?, ?)");
-        $kask->bind_param("ss", $_REQUEST["eesnimi"], $_REQUEST["perekonnanimi"]);
-        $kask->execute();
-        $yhendus->close();
+    registrerimine($eesnimi, $perekonnanimi);
 
         header("Location: teooriaeksam.php");
         exit();
-    }
-
 }
 ?>
 <!doctype html>

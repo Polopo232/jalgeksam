@@ -1,21 +1,13 @@
 <?php
-require_once("config.php");
+require_once("funktioon.php");
+
 global $yhendus;
 if(!empty($_REQUEST["korras_id"])){
-    $kask=$yhendus->prepare(
-        "UPDATE jalgrattaeksam SET slaalom=1 WHERE id=?");
-    $kask->bind_param("i", $_REQUEST["korras_id"]);
-    $kask->execute();
+    slaalomKorras($_REQUEST["korras_id"]);
 }
 if(!empty($_REQUEST["vigane_id"])){
-    $kask=$yhendus->prepare(
-        "UPDATE jalgrattaeksam SET slaalom=2 WHERE id=?");
-    $kask->bind_param("i", $_REQUEST["vigane_id"]);
-    $kask->execute();
+    slaalomVigane($_REQUEST["vigane_id"]);
 }
-$kask=$yhendus->prepare("SELECT id, eesnimi, perekonnanimi FROM jalgrattaeksam WHERE teooriatulemus>=10 AND slaalom=-1");
-$kask->execute();
-$kask->bind_result($id, $eesnimi, $perekonnanimi);
 ?>
 <!doctype html>
 <html>
@@ -28,18 +20,7 @@ $kask->bind_result($id, $eesnimi, $perekonnanimi);
 <h1>Slaalom</h1>
 <table>
     <?php
-    while($kask->fetch()){
-        echo " 
- <tr> 
- <td>$eesnimi</td> 
- <td>$perekonnanimi</td> 
- <td> 
- <a href='?korras_id=$id'>Korras</a>
- <a href='?vigane_id=$id'>Ebaõnnestunud</a> 
- </td> 
-</tr> 
- ";
-    }
+    slaalomtabel();
     ?>
 </table>
 </body>
