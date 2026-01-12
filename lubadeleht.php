@@ -30,6 +30,7 @@ function asenda($nr){
 <html>
 <head>
     <title>Lõpetamine</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <?php include('nav.php'); ?>

@@ -21,8 +21,10 @@ $kask->bind_result($id, $eesnimi, $perekonnanimi);
 <html>
 <head>
     <title>Slaalom</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<?php include('nav.php'); ?>
 <h1>Slaalom</h1>
 <table>
     <?php

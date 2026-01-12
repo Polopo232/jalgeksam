@@ -12,7 +12,8 @@ $kask->execute();
 ?>
 <!doctype html>
 <html>
-<head><title>Teooriaeksam</title></head>
+<head><title>Teooriaeksam</title>
+    <link rel="stylesheet" href="style.css"></head>
 <body>
 <?php include('nav.php'); ?>
 <h1>Teooriaeksam</h1>

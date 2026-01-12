@@ -20,8 +20,10 @@ $kask->execute();
 <html>
 <head>
     <title>Tänavasõit</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<?php include('nav.php'); ?>
 <h1>Tänavasõit</h1>
 <table>
     <?php
