@@ -36,7 +36,7 @@ if(isSet($_REQUEST["sisestusnupp"])){
         <dd><input type="text" name="eesnimi" /></dd>
         <dt>Perekonnanimi:</dt>
         <dd><input type="text" name="perekonnanimi" /></dd>
-        <dt><input type="submit" name="sisestusnupp" value="sisesta" /></dt>
+        <dt><input type="submit" name="sisestusnupp" value="Sisesta" /></dt>
     </dl>
 </form>
 </body>
