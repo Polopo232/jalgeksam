@@ -6,12 +6,16 @@ if(!empty($_REQUEST["kustuta_id"])){
     $kask=$yhendus->prepare("DELETE FROM jalgrattaeksam WHERE id=?");
     $kask->bind_param("i", $_REQUEST["kustuta_id"]);
     $kask->execute();
+    header("Location: lubadeleht.php");
+    exit();
 }
 
 if(!empty($_REQUEST["vormistamine_id"])){
     $kask=$yhendus->prepare("UPDATE jalgrattaeksam SET luba=1 WHERE id=?");
     $kask->bind_param("i", $_REQUEST["vormistamine_id"]);
     $kask->execute();
+    header("Location: lubadeleht.php");
+    exit();
 }
 
 $kask=$yhendus->prepare("SELECT id, eesnimi, perekonnanimi, teooriatulemus, slaalom, ringtee, t2nav, luba FROM jalgrattaeksam");
@@ -19,7 +23,7 @@ $kask->bind_result($id, $eesnimi, $perekonnanimi, $teooriatulemus, $slaalom, $ri
 $kask->execute();
 
 function asenda($nr){
-    if($nr==-1){return ".";} //tegemata
+    if($nr==-1){return ".";}
     if($nr== 1){return "korras";}
     if($nr== 2){return "ebaõnnestunud";}
     return "Tundmatu number";
@@ -44,6 +48,7 @@ function asenda($nr){
         <th>Ringtee</th>
         <th>Tänavasõit</th>
         <th>Lubade väljastus</th>
+        <th>Haldus</th>
     </tr>
     <?php
     while($kask->fetch()){
@@ -62,7 +67,10 @@ function asenda($nr){
  <td>$asendatud_slaalom</td> 
  <td>$asendatud_ringtee</td> 
  <td>$asendatud_t2nav</td> 
- <td>$loalahter</td> 
+ <td>$loalahter</td>
+ <td>
+ <a href='?kustuta_id=$id'>Kustuta</a>
+</td>
  </tr> 
  ";
     }
